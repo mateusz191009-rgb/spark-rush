@@ -210,6 +210,69 @@ placeholder weights → 2.4% RTP; skewed lows → 8%; steep pay tiers ×3.25 →
 
 ---
 
+## What to upload to Stake Engine (ACP)
+
+**Math upload** → select the folder `math/library/publish_files/`. It is
+assembled automatically after every non-`--stats-only` run and contains
+exactly what the ACP expects, flat, side by side:
+
+```
+index.json                 mode manifest (names, costs, file references)
+books_base.jsonl.zst       game-logic files, one per mode
+books_ante.jsonl.zst
+books_bonus.jsonl.zst
+lookUpTable_base.csv       weights/payout tables, one per mode
+lookUpTable_ante.csv
+lookUpTable_bonus.csv
+```
+
+Regenerate all three modes before a real submission:
+
+```bash
+python math/run.py --mode base  --sims 2000000
+python math/run.py --mode ante  --sims 1000000
+python math/run.py --mode bonus --sims 20000
+```
+
+**Published RTP is set by the lookup-table WEIGHTS, not the raw sample.**
+Each run's optimizer ([math/optimizer.py](math/optimizer.py)) reshapes the
+weights via exponential tilting so the mode's published RTP lands exactly on
+`rtpTarget` (96%) — the same thing the official Rust optimizer does. This is
+what makes all three modes report an identical 96.00% (passing the ACP's
+**RTP Range** and **Cross-Mode Consistency** checks); with uniform weights
+the published RTP is just the raw sample mean, which drifts far off target
+on a heavy-tailed game and differs per mode. Costs (`ante` 1.31x, `bonus`
+57x) are chosen so each mode's RAW RTP is already ~96%, leaving the
+optimizer only a tiny nudge (near-uniform weights, natural distribution
+preserved). Run `--no-optimize` to inspect the raw sample. The RGS verifies
+every lookup-table payout matches its book — never hand-edit these.
+
+**Frontend upload** → run `cd frontend && npm run build`, then upload the
+**contents of `frontend/dist/`**.
+
+> ⚠️ **`index.html` MUST sit at the TOP LEVEL of the upload — not inside a
+> sub-folder.** Stake serves the game at
+> `…/{gameID}/{version}/index.html`, so if your files land under
+> `front/index.html` (a wrapping folder) "Play Game" returns **404 page not
+> found**. When the ACP file browser asks for a folder, select the folder
+> whose *immediate contents* are `index.html`, `assets/`, `symbols/`, … —
+> i.e. select `dist` so its contents map to the version root, **not** a
+> parent folder that would prepend its own name.
+
+Correct upload layout (top level of the upload):
+
+```
+index.html                 entry point (must be here, at the root)
+assets/                    hashed JS bundle
+asset_manifest.json        game-art manifest
+backgrounds/ effects/ logo/ symbols/ text/ ui/    game art
+```
+
+The bundle uses relative URLs (`vite base: "./"`), so once `index.html` is
+at the root it resolves everything from the CDN subpath. In RGS mode the
+client reads `sessionID`/`rgs_url` from the launch URL — nothing is
+hardcoded.
+
 ## Stake Engine integration
 
 Built against the official docs — verify current behavior at

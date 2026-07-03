@@ -43,6 +43,10 @@ def main() -> None:
     parser.add_argument("--no-compress", action="store_true")
     parser.add_argument("--stats-only", action="store_true",
                         help="skip writing books (fast tuning loop)")
+    parser.add_argument("--no-optimize", action="store_true",
+                        help="write uniform lookup weights (skip RTP optimizer)")
+    parser.add_argument("--rtp", type=float, default=None,
+                        help="override published RTP target (default config)")
     args = parser.parse_args()
 
     cfg = GameConfig(args.config_dir)
@@ -78,8 +82,25 @@ def main() -> None:
             print(f"  {sim_id:>9,} sims  running RTP {rtp * 100:6.2f}%  "
                   f"({time.time() - started:5.1f}s)")
 
+    # --- optimize lookup weights so published RTP is exact + consistent ---
+    payouts = [s["payout"] for s in stats_per_sim]
+    rtp_target = args.rtp if args.rtp is not None else cfg.rtp_target
+    weights = None
+    if not args.no_optimize:
+        import optimizer
+        target_cents = rtp_target * cost * 100
+        try:
+            weights, lam = optimizer.optimize_weights(payouts, target_cents)
+            achieved = optimizer.weighted_rtp(payouts, weights, cost)
+            print(f"\n  optimizer: raw RTP {sum(payouts)/len(payouts)/(cost*100)*100:.2f}%"
+                  f" -> published {achieved * 100:.3f}%  (target "
+                  f"{rtp_target * 100:.2f}%, lambda {lam:+.3f})")
+        except ValueError as exc:
+            print(f"\n  OPTIMIZER SKIPPED: {exc}")
+            weights = None
+
     stats = write_data.compute_stats(
-        stats_per_sim, sim_cfg["reporting"]["winBucketsX"], cost)
+        stats_per_sim, sim_cfg["reporting"]["winBucketsX"], cost, weights)
     write_data.print_report(stats)
 
     # --- mode price calibration hints -------------------------------------
@@ -101,14 +122,18 @@ def main() -> None:
 
     if book_writer:
         books_path = book_writer.close()
-        lookup_path = write_data.write_lookup_table(stats_per_sim, out_dir, mode)
+        lookup_path = write_data.write_lookup_table(
+            stats_per_sim, out_dir, mode, weights)
         if sim_cfg["reporting"].get("writeCriteriaTable", True):
             write_data.write_criteria_table(stats_per_sim, out_dir, mode)
         index_path = write_data.write_index(
             out_dir, mode, cost, books_path.endswith(".zst"))
+        publish_dir = write_data.assemble_publish_files(
+            out_dir, books_path, lookup_path, index_path)
         print(f"\n  books   -> {books_path}")
         print(f"  lookup  -> {lookup_path}")
         print(f"  index   -> {index_path}")
+        print(f"  publish -> {publish_dir}  (upload THIS folder to the ACP)")
         if compress and not books_path.endswith(".zst"):
             print("  NOTE: 'zstandard' not installed — wrote plain .jsonl. "
                   "Stake Engine upload requires .jsonl.zst "

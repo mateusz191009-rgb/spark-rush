@@ -65,16 +65,18 @@ class BookWriter:
         return self.jsonl_path
 
 
-def write_lookup_table(stats_per_sim, out_dir: str, mode: str) -> str:
-    """Uniform weights for the raw simulation. The official Rust optimizer
-    can later reshape these weights to fine-tune RTP/volatility without
-    re-simulating."""
+def write_lookup_table(stats_per_sim, out_dir: str, mode: str,
+                       weights=None) -> str:
+    """3-column uint64 lookup table: sim id, selection weight, payout.
+    `weights` (from optimizer.optimize_weights) shapes the published RTP;
+    falls back to uniform weight 1 when not supplied."""
     paths = ensure_dirs(out_dir)
     path = os.path.join(paths["lookup"], f"lookUpTable_{mode}.csv")
     with open(path, "w", encoding="utf-8", newline="") as fh:
         writer = csv.writer(fh)
-        for sim_id, stat in enumerate(stats_per_sim, start=1):
-            writer.writerow([sim_id, 1, stat["payout"]])
+        for i, stat in enumerate(stats_per_sim):
+            weight = weights[i] if weights is not None else 1
+            writer.writerow([i + 1, weight, stat["payout"]])
     return path
 
 
@@ -110,43 +112,79 @@ def write_index(out_dir: str, mode: str, cost: float, compressed: bool) -> str:
     return path
 
 
-def compute_stats(stats_per_sim, buckets_x, cost: float) -> dict:
+def assemble_publish_files(out_dir: str, books_path: str, lookup_path: str,
+                           index_path: str) -> str:
+    """Copies this mode's books + lookup table + index.json into a flat
+    library/publish_files/ folder — the exact directory the Stake Engine
+    ACP math upload expects (index.json references bare filenames, so
+    everything must sit side by side)."""
+    import shutil
+    publish_dir = os.path.join(out_dir, "publish_files")
+    os.makedirs(publish_dir, exist_ok=True)
+    for src in (books_path, lookup_path, index_path):
+        shutil.copy2(src, os.path.join(publish_dir, os.path.basename(src)))
+    return publish_dir
+
+
+def compute_stats(stats_per_sim, buckets_x, cost: float, weights=None) -> dict:
+    """Statistics as the RGS will see them: when `weights` are supplied,
+    every frequency/RTP is weighted by selection probability (what actually
+    gets published), so the printed RTP matches the ACP."""
     n = len(stats_per_sim)
-    total = sum(s["payout"] for s in stats_per_sim)
-    base = sum(s["base"] for s in stats_per_sim)
-    fs = sum(s["freeSpins"] for s in stats_per_sim)
-    hits = sum(1 for s in stats_per_sim if s["payout"] > 0)
-    triggers = sum(1 for s in stats_per_sim if s["triggered"])
-    caps = sum(1 for s in stats_per_sim if s["capped"])
+    w = weights if weights is not None else [1] * n
+    total_w = sum(w)
     cost_cents = cost * 100
+
+    def wsum(key):
+        return sum(wi * s[key] for wi, s in zip(w, stats_per_sim))
+
+    total = wsum("payout")
+    base = wsum("base")
+    fs = wsum("freeSpins")
+    hits = sum(wi for wi, s in zip(w, stats_per_sim) if s["payout"] > 0)
+    triggers = sum(wi for wi, s in zip(w, stats_per_sim) if s["triggered"])
+    caps = sum(wi for wi, s in zip(w, stats_per_sim) if s["capped"])
+    trigger_count = sum(1 for s in stats_per_sim if s["triggered"])
 
     dist = []
     edges = list(buckets_x) + [float("inf")]
     for lo, hi in zip(edges, edges[1:]):
-        count = sum(1 for s in stats_per_sim
+        count = sum(wi for wi, s in zip(w, stats_per_sim)
                     if lo * 100 <= s["payout"] < hi * 100)
         label = f"[{lo}x, {'inf' if hi == float('inf') else str(hi) + 'x'})"
-        dist.append({"bucket": label, "count": count, "share": count / n})
+        dist.append({"bucket": label, "count": count, "share": count / total_w})
 
-    payouts = sorted(s["payout"] for s in stats_per_sim)
-    mean = total / n
-    variance = sum((p - mean) ** 2 for p in payouts) / n
+    # weighted mean/variance/percentiles
+    pairs = sorted((s["payout"], wi) for wi, s in zip(w, stats_per_sim))
+    mean = total / total_w
+    variance = sum(wi * (p - mean) ** 2 for p, wi in pairs) / total_w
+
+    def wpercentile(q):
+        threshold = total_w * q
+        acc = 0
+        for p, wi in pairs:
+            acc += wi
+            if acc >= threshold:
+                return p
+        return pairs[-1][0]
 
     return {
         "simulations": n,
-        "rtp": total / n / cost_cents,
-        "rtpBase": base / n / cost_cents,
-        "rtpFreeSpins": fs / n / cost_cents,
-        "hitFrequency": hits / n,
-        "bonusFrequency": (n / triggers) if triggers else None,
-        "bonusTriggerRate": triggers / n,
+        "weighted": weights is not None,
+        "rtp": total / total_w / cost_cents,
+        "rtpBase": base / total_w / cost_cents,
+        "rtpFreeSpins": fs / total_w / cost_cents,
+        "hitFrequency": hits / total_w,
+        "bonusFrequency": (total_w / triggers) if triggers else None,
+        "bonusTriggerRate": triggers / total_w,
+        "bonusTriggerSamples": trigger_count,
         "avgBonusWinX": (fs / triggers / 100) if triggers else 0,
         "maxWinCount": caps,
-        "maxWinFrequency": (n / caps) if caps else None,
+        "maxWinFrequency": (total_w / caps) if caps else None,
         "stdDevX": (variance ** 0.5) / 100,
-        "medianX": payouts[n // 2] / 100,
-        "p99X": payouts[int(n * 0.99)] / 100,
-        "top5WinsX": [p / 100 for p in payouts[-5:]],
+        "medianX": wpercentile(0.5) / 100,
+        "p99X": wpercentile(0.99) / 100,
+        "top5WinsX": [p / 100 for p, _ in pairs[-5:]],
         "distribution": dist,
     }
 

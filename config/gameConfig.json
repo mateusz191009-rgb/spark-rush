@@ -23,9 +23,9 @@
   "defaultBet": 1.0,
   "anteBet": {
     "enabled": true,
-    "costMultiplier": 1.2,
+    "costMultiplier": 1.31,
     "scatterWeightMultiplier": 1.24,
-    "note": "Forge Boost: ~doubles the Free Spins trigger chance for a higher bet cost. Because the 4+ scatter tail scales ~power-4 in scatter density, a 1.2x scatter weight gives ~2x trigger rate. costMultiplier is calibrated by simulation (math/run.py --mode ante) so mode RTP stays at target."
+    "note": "Forge Boost: ~doubles the Free Spins trigger chance for a higher bet cost. Because the 4+ scatter tail scales ~power-4 in scatter density, a 1.24x scatter weight gives ~2x trigger rate. costMultiplier 1.31 puts the RAW ante RTP at ~96% so the lookup-weight optimizer only needs a tiny nudge (keeps the natural high-vol distribution)."
   },
   "winMultiplierMode": "wildAdditive",
   "winMultiplierModeNote": "wildAdditive = cluster multiplier is the SUM of Wild multiplier values inside the winning cluster (x1 if no Wild). The Heat Meter feeds multiplier values into newly landed Wilds. Alternative mode 'heatOnAllWins' multiplies every cascade win by the current heat level directly (much higher RTP impact; retune weights before using).",

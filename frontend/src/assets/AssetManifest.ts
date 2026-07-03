@@ -12,9 +12,13 @@ interface ManifestEntry {
 const textures = new Map<string, Texture>();
 
 export async function loadAssetManifest(): Promise<void> {
+  // BASE_URL is "/" in dev and "./" in the built bundle (vite base),
+  // keeping asset URLs valid when the game is hosted from a subpath
+  // (Stake Engine serves uploaded frontends from a CDN path).
+  const base = import.meta.env.BASE_URL;
   let entries: ManifestEntry[] = [];
   try {
-    const response = await fetch("/asset_manifest.json");
+    const response = await fetch(`${base}asset_manifest.json`);
     if (response.ok &&
         (response.headers.get("content-type") ?? "").includes("json")) {
       entries = (await response.json()).assets ?? [];
@@ -27,7 +31,7 @@ export async function loadAssetManifest(): Promise<void> {
       try {
         // manifest paths are repo-relative ("assets/symbols/...");
         // the assets/ folder is the web root in dev and build.
-        const url = "/" + entry.path.replace(/^assets\//, "");
+        const url = base + entry.path.replace(/^assets\//, "");
         textures.set(entry.name, await Assets.load<Texture>(url));
       } catch {
         // ignore individual failures; fallback art covers it
