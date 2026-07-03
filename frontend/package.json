@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "package": "npm run build && node -e \"const fs=require('fs');fs.rmSync('../UPLOAD_FRONTEND',{recursive:true,force:true});fs.cpSync('dist','../UPLOAD_FRONTEND',{recursive:true});console.log('UPLOAD_FRONTEND aktualisiert — Inhalt dieses Ordners im ACP hochladen')\""
   },
   "dependencies": {
     "pixi.js": "^8.6.6"

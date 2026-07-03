@@ -1,6 +1,7 @@
 # dependencies / build
 node_modules/
 frontend/dist/
+UPLOAD_FRONTEND/
 
 # simulation output (regenerate with: python math/run.py)
 math/library/

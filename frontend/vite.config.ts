@@ -5,11 +5,15 @@ import { defineConfig } from "vite";
 // in dev and copied into dist/ on build.
 export default defineConfig({
   publicDir: "../assets",
+  // relative asset URLs: Stake Engine serves uploaded frontends from a
+  // subpath/CDN, so the bundle must not assume it lives at the site root
+  base: "./",
   server: {
     fs: { allow: [".."] },
   },
   build: {
     outDir: "dist",
+    assetsDir: "assets",
     target: "es2022",
   },
 });
