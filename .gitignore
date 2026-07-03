@@ -1,0 +1,14 @@
+# dependencies / build
+node_modules/
+frontend/dist/
+
+# simulation output (regenerate with: python math/run.py)
+math/library/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+
+# asset pipeline temp
+raw_assets/_inspect/

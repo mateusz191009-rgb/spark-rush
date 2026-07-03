@@ -1,0 +1,208 @@
+{
+  "assets": [
+    {
+      "name": "10",
+      "path": "assets/symbols/low/10.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "A",
+      "path": "assets/symbols/low/A.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "J",
+      "path": "assets/symbols/low/J.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "K",
+      "path": "assets/symbols/low/K.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "Q",
+      "path": "assets/symbols/low/Q.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "anvil_emblem",
+      "path": "assets/symbols/high/anvil_emblem.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "base_game_bg",
+      "path": "assets/backgrounds/base_game_bg.png",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "name": "big_win",
+      "path": "assets/text/big_win.png",
+      "width": 858,
+      "height": 215
+    },
+    {
+      "name": "cascade_explosion",
+      "path": "assets/effects/cascade_explosion.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "cell_stone",
+      "path": "assets/ui/cell_stone.png",
+      "width": 256,
+      "height": 220
+    },
+    {
+      "name": "explosion_rocks_big",
+      "path": "assets/effects/explosion_rocks_big.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "fire_eruption",
+      "path": "assets/effects/fire_eruption.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "fire_glow",
+      "path": "assets/effects/fire_glow.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "fire_ring",
+      "path": "assets/effects/fire_ring.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "fire_slash",
+      "path": "assets/effects/fire_slash.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "flame_gem",
+      "path": "assets/symbols/high/flame_gem.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "flame_wisp",
+      "path": "assets/effects/flame_wisp.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "forge_free_spins",
+      "path": "assets/text/forge_free_spins.png",
+      "width": 756,
+      "height": 303
+    },
+    {
+      "name": "forge_scatter",
+      "path": "assets/symbols/special/forge_scatter.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "free_spins_bg",
+      "path": "assets/backgrounds/free_spins_bg.png",
+      "width": 1672,
+      "height": 941
+    },
+    {
+      "name": "gold_ingot",
+      "path": "assets/symbols/high/gold_ingot.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "grid_frame_6x5",
+      "path": "assets/ui/grid_frame_6x5.png",
+      "width": 1301,
+      "height": 983
+    },
+    {
+      "name": "ground_burst",
+      "path": "assets/effects/ground_burst.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "hammer",
+      "path": "assets/symbols/high/hammer.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "heat_meter_full",
+      "path": "assets/ui/heat_meter_full.png",
+      "width": 412,
+      "height": 1512
+    },
+    {
+      "name": "lightning_bolt",
+      "path": "assets/effects/lightning_bolt.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "mega_win",
+      "path": "assets/text/mega_win.png",
+      "width": 1180,
+      "height": 232
+    },
+    {
+      "name": "molten_core",
+      "path": "assets/symbols/high/molten_core.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "plasma_orb",
+      "path": "assets/effects/plasma_orb.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "spark_burst",
+      "path": "assets/effects/spark_burst.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "spark_rush_logo",
+      "path": "assets/logo/spark_rush_logo.png",
+      "width": 1172,
+      "height": 1053
+    },
+    {
+      "name": "spark_star",
+      "path": "assets/effects/spark_star.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "spark_wild",
+      "path": "assets/symbols/special/spark_wild.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "star_flare",
+      "path": "assets/effects/star_flare.png",
+      "width": 512,
+      "height": 512
+    }
+  ]
+}

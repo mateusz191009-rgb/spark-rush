@@ -1,0 +1,15 @@
+{
+  "note": "Heat level is indexed by cascade count within a spin (base game) or persistently across the feature (Free Spins). Cascade indexes beyond the last entry clamp to the last entry (x50).",
+  "clampAtLast": true,
+  "levels": [
+    { "cascadeIndex": 0, "multiplier": 1, "visualState": "cold", "animationIntensity": 0.0 },
+    { "cascadeIndex": 1, "multiplier": 2, "visualState": "warm", "animationIntensity": 0.15 },
+    { "cascadeIndex": 2, "multiplier": 3, "visualState": "warm", "animationIntensity": 0.25 },
+    { "cascadeIndex": 3, "multiplier": 5, "visualState": "hot", "animationIntensity": 0.4 },
+    { "cascadeIndex": 4, "multiplier": 8, "visualState": "hot", "animationIntensity": 0.55 },
+    { "cascadeIndex": 5, "multiplier": 12, "visualState": "blazing", "animationIntensity": 0.7 },
+    { "cascadeIndex": 6, "multiplier": 20, "visualState": "blazing", "animationIntensity": 0.8 },
+    { "cascadeIndex": 7, "multiplier": 30, "visualState": "molten", "animationIntensity": 0.9 },
+    { "cascadeIndex": 8, "multiplier": 50, "visualState": "molten", "animationIntensity": 1.0 }
+  ]
+}

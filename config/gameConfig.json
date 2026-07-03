@@ -1,0 +1,34 @@
+{
+  "gameId": "spark_rush",
+  "gameName": "Spark Rush",
+  "provider": "ReelForge Gaming",
+  "gridColumns": 6,
+  "gridRows": 5,
+  "minClusterSize": 5,
+  "maxWinCapX": 10000,
+  "rtpTarget": 0.96,
+  "volatilityProfile": "high",
+  "betLevels": [
+    0.1,
+    0.2,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    25.0,
+    50.0,
+    100.0
+  ],
+  "defaultBet": 1.0,
+  "anteBet": {
+    "enabled": true,
+    "costMultiplier": 1.2,
+    "scatterWeightMultiplier": 1.24,
+    "note": "Forge Boost: ~doubles the Free Spins trigger chance for a higher bet cost. Because the 4+ scatter tail scales ~power-4 in scatter density, a 1.2x scatter weight gives ~2x trigger rate. costMultiplier is calibrated by simulation (math/run.py --mode ante) so mode RTP stays at target."
+  },
+  "winMultiplierMode": "wildAdditive",
+  "winMultiplierModeNote": "wildAdditive = cluster multiplier is the SUM of Wild multiplier values inside the winning cluster (x1 if no Wild). The Heat Meter feeds multiplier values into newly landed Wilds. Alternative mode 'heatOnAllWins' multiplies every cascade win by the current heat level directly (much higher RTP impact; retune weights before using).",
+  "wildClusterResolution": "highestPayingInterpretation",
+  "wildClusterResolutionNote": "When a Wild could join clusters of multiple symbol types, clusters are resolved greedily: the highest-paying valid cluster is locked in first, its cells (including Wilds) are consumed, and remaining clusters are re-evaluated without those cells."
+}

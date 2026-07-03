@@ -1,0 +1,30 @@
+{
+  "featureName": "Forge Free Spins",
+  "awards": [
+    {
+      "scatterCount": 4,
+      "spinsAwarded": 10
+    },
+    {
+      "scatterCount": 5,
+      "spinsAwarded": 12
+    },
+    {
+      "scatterCount": 6,
+      "spinsAwarded": 15
+    }
+  ],
+  "awardsNote": "Scatter counts above the last entry clamp to the last entry (6+ scatters = 15 spins). Scatters landed during cascades accumulate toward the trigger within one paid spin.",
+  "persistentHeatEnabled": true,
+  "startHeatCascadeIndex": 0,
+  "retriggerEnabled": false,
+  "extraSpinRules": {
+    "enabled": false,
+    "note": "Extra/retrigger spins disabled for MVP. Free Spins weights set Scatter to 0."
+  },
+  "buyFeature": {
+    "enabled": true,
+    "costX": 57.0,
+    "note": "Bonus Buy: pays costX * bet, plays a round guaranteed to trigger Forge Free Spins (acceptance-resampled fair rounds \u2014 same math, conditioned on the trigger). costX is calibrated by simulation (run math/run.py --mode base prints the suggested price) so buy RTP stays at target."
+  }
+}

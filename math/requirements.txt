@@ -1,0 +1,4 @@
+# Math simulation has NO hard dependencies (pure standard library).
+# Optional:
+zstandard>=0.22   # required to write books_<mode>.jsonl.zst for Stake Engine upload
+pytest>=8.0       # to run math/tests

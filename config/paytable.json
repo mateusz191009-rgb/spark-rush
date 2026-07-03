@@ -1,0 +1,305 @@
+{
+  "note": "Payouts are multiples of TOTAL BET. Ranges are inclusive [minSize, maxSize]; the last range's maxSize 30 covers 'and above' (grid maximum is 30 cells). PLACEHOLDER values for balancing \u2014 tune via simulation.",
+  "pays": [
+    {
+      "symbolId": "H1",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 5.0
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 12.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 30.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 100.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 300.0
+        }
+      ]
+    },
+    {
+      "symbolId": "H2",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 4.0
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 10.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 25.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 75.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 250.0
+        }
+      ]
+    },
+    {
+      "symbolId": "H3",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 3.5
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 8.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 20.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 60.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 200.0
+        }
+      ]
+    },
+    {
+      "symbolId": "H4",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 3.0
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 7.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 17.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 50.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 150.0
+        }
+      ]
+    },
+    {
+      "symbolId": "H5",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 2.5
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 6.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 15.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 40.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 125.0
+        }
+      ]
+    },
+    {
+      "symbolId": "L1",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 1.5
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 4.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 10.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 20.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 85.0
+        }
+      ]
+    },
+    {
+      "symbolId": "L2",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 1.5
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 4.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 10.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 20.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 85.0
+        }
+      ]
+    },
+    {
+      "symbolId": "L3",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 1.5
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 4.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 10.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 20.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 85.0
+        }
+      ]
+    },
+    {
+      "symbolId": "L4",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 1.5
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 4.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 10.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 20.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 85.0
+        }
+      ]
+    },
+    {
+      "symbolId": "L5",
+      "tiers": [
+        {
+          "minSize": 5,
+          "maxSize": 6,
+          "payX": 1.5
+        },
+        {
+          "minSize": 7,
+          "maxSize": 8,
+          "payX": 4.0
+        },
+        {
+          "minSize": 9,
+          "maxSize": 10,
+          "payX": 10.0
+        },
+        {
+          "minSize": 11,
+          "maxSize": 12,
+          "payX": 20.0
+        },
+        {
+          "minSize": 13,
+          "maxSize": 30,
+          "payX": 85.0
+        }
+      ]
+    }
+  ]
+}

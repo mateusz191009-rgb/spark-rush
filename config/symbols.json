@@ -1,0 +1,233 @@
+{
+  "note": "Weights are relative integers (not percentages). 'initial' applies to the first drop of a spin, 'refill' to symbols falling in during cascades. Tune these to hit RTP/volatility targets \u2014 see README 'Math tuning'.",
+  "symbols": [
+    {
+      "id": "H1",
+      "name": "Flame Gem",
+      "type": "high",
+      "assetPath": "assets/symbols/high/flame_gem.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 36,
+          "refill": 36
+        },
+        "freeSpins": {
+          "initial": 40,
+          "refill": 40
+        }
+      }
+    },
+    {
+      "id": "H2",
+      "name": "Gold Ingot",
+      "type": "high",
+      "assetPath": "assets/symbols/high/gold_ingot.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 44,
+          "refill": 44
+        },
+        "freeSpins": {
+          "initial": 48,
+          "refill": 48
+        }
+      }
+    },
+    {
+      "id": "H3",
+      "name": "Hammer",
+      "type": "high",
+      "assetPath": "assets/symbols/high/hammer.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 52,
+          "refill": 52
+        },
+        "freeSpins": {
+          "initial": 56,
+          "refill": 56
+        }
+      }
+    },
+    {
+      "id": "H4",
+      "name": "Molten Core",
+      "type": "high",
+      "assetPath": "assets/symbols/high/molten_core.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 60,
+          "refill": 60
+        },
+        "freeSpins": {
+          "initial": 64,
+          "refill": 64
+        }
+      }
+    },
+    {
+      "id": "H5",
+      "name": "Anvil Emblem",
+      "type": "high",
+      "assetPath": "assets/symbols/high/anvil_emblem.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 68,
+          "refill": 68
+        },
+        "freeSpins": {
+          "initial": 72,
+          "refill": 72
+        }
+      }
+    },
+    {
+      "id": "L1",
+      "name": "A",
+      "type": "low",
+      "assetPath": "assets/symbols/low/A.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 360,
+          "refill": 360
+        },
+        "freeSpins": {
+          "initial": 470,
+          "refill": 470
+        }
+      }
+    },
+    {
+      "id": "L2",
+      "name": "K",
+      "type": "low",
+      "assetPath": "assets/symbols/low/K.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 340,
+          "refill": 340
+        },
+        "freeSpins": {
+          "initial": 450,
+          "refill": 450
+        }
+      }
+    },
+    {
+      "id": "L3",
+      "name": "Q",
+      "type": "low",
+      "assetPath": "assets/symbols/low/Q.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 320,
+          "refill": 320
+        },
+        "freeSpins": {
+          "initial": 430,
+          "refill": 430
+        }
+      }
+    },
+    {
+      "id": "L4",
+      "name": "J",
+      "type": "low",
+      "assetPath": "assets/symbols/low/J.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 300,
+          "refill": 300
+        },
+        "freeSpins": {
+          "initial": 410,
+          "refill": 410
+        }
+      }
+    },
+    {
+      "id": "L5",
+      "name": "10",
+      "type": "low",
+      "assetPath": "assets/symbols/low/10.png",
+      "canPay": true,
+      "canSubstitute": false,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 280,
+          "refill": 280
+        },
+        "freeSpins": {
+          "initial": 390,
+          "refill": 390
+        }
+      }
+    },
+    {
+      "id": "W",
+      "name": "Spark Wild",
+      "type": "wild",
+      "assetPath": "assets/symbols/special/spark_wild.png",
+      "canPay": false,
+      "canSubstitute": true,
+      "canTriggerBonus": false,
+      "weights": {
+        "base": {
+          "initial": 8,
+          "refill": 68
+        },
+        "freeSpins": {
+          "initial": 40,
+          "refill": 255
+        }
+      }
+    },
+    {
+      "id": "S",
+      "name": "Forge Scatter",
+      "type": "scatter",
+      "assetPath": "assets/symbols/special/forge_scatter.png",
+      "canPay": false,
+      "canSubstitute": false,
+      "canTriggerBonus": true,
+      "weights": {
+        "base": {
+          "initial": 46,
+          "refill": 10
+        },
+        "freeSpins": {
+          "initial": 0,
+          "refill": 0
+        }
+      }
+    }
+  ]
+}

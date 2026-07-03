@@ -1,0 +1,102 @@
+{
+  "_howto": "Sheets with transparent backgrounds are AUTO-DETECTED: the slicer finds sprite bounding boxes from the alpha channel and assigns them to the entries below in reading order (rows top-to-bottom, left-to-right within a row). Manual x/y/width/height entries remain supported for opaque sheets (backgrounds).",
+
+  "_auto": [
+    {
+      "source": "Basic_Symbols.png",
+      "entries": [
+        { "name": "A", "output": "assets/symbols/low/A.png", "targetSize": 512 },
+        { "name": "K", "output": "assets/symbols/low/K.png", "targetSize": 512 },
+        { "name": "Q", "output": "assets/symbols/low/Q.png", "targetSize": 512 },
+        { "name": "J", "output": "assets/symbols/low/J.png", "targetSize": 512 },
+        { "name": "10", "output": "assets/symbols/low/10.png", "targetSize": 512 }
+      ]
+    },
+    {
+      "source": "Special_Symbols.png",
+      "entries": [
+        { "name": "flame_gem", "output": "assets/symbols/high/flame_gem.png", "targetSize": 512 },
+        { "name": "gold_ingot", "output": "assets/symbols/high/gold_ingot.png", "targetSize": 512 },
+        { "name": "hammer", "output": "assets/symbols/high/hammer.png", "targetSize": 512 },
+        { "name": "molten_core", "output": "assets/symbols/high/molten_core.png", "targetSize": 512 },
+        { "name": "anvil_emblem", "output": "assets/symbols/high/anvil_emblem.png", "targetSize": 512 }
+      ]
+    },
+    {
+      "source": "WILD_SCATTER_SYMBOLS.png",
+      "entries": [
+        { "name": "spark_wild", "output": "assets/symbols/special/spark_wild.png", "targetSize": 512 },
+        { "name": "forge_scatter", "output": "assets/symbols/special/forge_scatter.png", "targetSize": 512 }
+      ]
+    },
+    {
+      "source": "Hit_Effects.png",
+      "entries": [
+        { "name": "spark_burst", "output": "assets/effects/spark_burst.png", "targetSize": 512 },
+        { "name": "fire_glow", "output": "assets/effects/fire_glow.png", "targetSize": 512 },
+        { "name": "cascade_explosion", "output": "assets/effects/cascade_explosion.png", "targetSize": 512 }
+      ]
+    },
+    {
+      "source": "Additional_Assets.png",
+      "entries": [
+        { "name": "star_flare", "output": "assets/effects/star_flare.png", "targetSize": 512 },
+        { "name": "plasma_orb", "output": "assets/effects/plasma_orb.png", "targetSize": 512 },
+        { "name": "explosion_rocks_big", "output": "assets/effects/explosion_rocks_big.png", "targetSize": 512 },
+        { "name": "fire_eruption", "output": "assets/effects/fire_eruption.png", "targetSize": 512 },
+        { "name": "fire_slash", "output": "assets/effects/fire_slash.png", "targetSize": 512 },
+        { "name": "lightning_bolt", "output": "assets/effects/lightning_bolt.png", "targetSize": 512 },
+        { "name": "fire_ring", "output": "assets/effects/fire_ring.png", "targetSize": 512 },
+        { "name": "ground_burst", "output": "assets/effects/ground_burst.png", "targetSize": 512 },
+        { "name": "flame_wisp", "output": "assets/effects/flame_wisp.png", "targetSize": 512 },
+        { "name": "spark_star", "output": "assets/effects/spark_star.png", "targetSize": 512 }
+      ]
+    },
+    {
+      "source": "WINNING_FREESPINS_Logo.png",
+      "entries": [
+        { "name": "forge_free_spins", "output": "assets/text/forge_free_spins.png", "targetSize": 0, "square": false },
+        { "name": "big_win", "output": "assets/text/big_win.png", "targetSize": 0, "square": false },
+        { "name": "mega_win", "output": "assets/text/mega_win.png", "targetSize": 0, "square": false }
+      ]
+    },
+    {
+      "source": "Logo.png",
+      "entries": [
+        { "name": "spark_rush_logo", "output": "assets/logo/spark_rush_logo.png", "targetSize": 0, "square": false }
+      ]
+    },
+    {
+      "source": "Heat_Bar.png",
+      "entries": [
+        { "name": "heat_meter_full", "output": "assets/ui/heat_meter_full.png", "targetSize": 0, "square": false }
+      ]
+    },
+    {
+      "source": "Play_Grid.png",
+      "entries": [
+        { "name": "grid_frame_6x5", "output": "assets/ui/grid_frame_6x5.png", "targetSize": 0, "square": false,
+          "spliceColumns": [ { "fromX": 1190, "toX": 1362 } ],
+          "recomposeRows": [
+            { "fromY": 0, "toY": 745 },
+            { "fromY": 597, "toY": 745 },
+            { "fromY": 800, "toY": 890 }
+          ],
+          "_recomposeNote": "source row 5 is squashed (~63px vs ~148px); row 4's band is duplicated as a full-height row 5, then the bottom border is re-attached. Inner lattice: x 103..1190 (6 cols), y 150..893 (5 rows) in the output." }
+      ]
+    }
+  ],
+
+  "base_game_bg": {
+    "source": "Default_Background.png",
+    "x": 0, "y": 0, "width": 1672, "height": 941,
+    "output": "assets/backgrounds/base_game_bg.png",
+    "targetSize": 0, "square": false, "removeBackground": "none", "trim": false
+  },
+  "free_spins_bg": {
+    "source": "FreeSpins_Background.png",
+    "x": 0, "y": 0, "width": 1672, "height": 941,
+    "output": "assets/backgrounds/free_spins_bg.png",
+    "targetSize": 0, "square": false, "removeBackground": "none", "trim": false
+  }
+}

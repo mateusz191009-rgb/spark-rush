@@ -1,0 +1,16 @@
+{
+  "numSimulations": 100000,
+  "seed": 4242,
+  "seedNote": "Every simulation id derives its own RNG stream from (seed, simId), so runs are fully reproducible and individual sims can be replayed in isolation.",
+  "mode": "base",
+  "costMultiplier": 1.0,
+  "outputDir": "math/library",
+  "compression": true,
+  "compressionNote": "Writes books_<mode>.jsonl.zst when the 'zstandard' package is installed, otherwise plain .jsonl (Stake Engine upload requires .zst).",
+  "reporting": {
+    "printEvery": 20000,
+    "winBucketsX": [0, 0.5, 1, 2, 5, 10, 20, 50, 100, 250, 500, 1000, 2500, 5000, 10000],
+    "writeStatsJson": true,
+    "writeCriteriaTable": true
+  }
+}
